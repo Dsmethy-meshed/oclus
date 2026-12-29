@@ -1,0 +1,1 @@
+export{n as estudio}from"./Camara-BPfhSKXD.js";
