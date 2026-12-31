@@ -1,6 +1,12 @@
-import{At as e,Bt as t,Ht as n,T as r,Vt as i,l as a,r as o}from"./events-e51d7528.esm-0Pvb9u1X.js";import{a as s,c,f as l,g as u,l as d,o as f,r as p,u as m}from"./viaje-DfNuTnGp.js";import{i as h,l as g,n as _,s as v}from"./sitios-B-v01IwN.js";var y=u(l(),1),b={uFoco:{value:[new r,new r,new r]},uPosFoco:{value:[new i(-4.6,5,-3.6),new i(4.6,5,-3.6),new i(-2.4,4.8,8.2)]},uAmbiente:{value:new r},uBruma:{value:new r},uIris:{value:new r(g.azul.luz)},uNegra:{value:0},uGolpe:{value:0},uReloj:{value:0},uHaz:{value:new t},uBarrido:{value:0},uCorte:{value:-100},uTrama:{value:.005}},x=new r,S=new r(`#fff0dc`),C=new r(`#ffc58a`),w=new r,T={contra:0,frente:0,apagon:0,lugar:0},E=(e,t)=>{let n=s(e,t,t+.09);return n<=0?0:n>=1?1:n*(.55+.45*Math.sign(Math.sin(n*34)))},D=[4.86,5.175,5.44,5.7],O=e=>D.reduce((t,n)=>Math.min(t,c(Math.abs(e-n),.008,.045)),1);function k(e,t,n){let r=d.t;x.set(g[e].luz);let i=b.uIris.value;i.r=p(i.r,x.r,5,t),i.g=p(i.g,x.g,5,t),i.b=p(i.b,x.b,5,t);let a=+!n,o=v.graves*a+v.toque*.8;b.uNegra.value=n?0:v.negra,b.uGolpe.value=o,b.uReloj.value=d.reloj;let l=E(r,1.3),u=E(r,1.38),m=c(r,5.9,6)*(1-c(r,6.75,6.95)),h=c(r,3.9,4)*(1-c(r,4.72,4.84)),_=c(r,6.8,7.05),y=1.15+.5*o;y=f(y,.55,h),y=f(y,.6,m),y=f(y,1.75+.7*o,_);let D=.62*c(r,1.9,2.3);D=f(D,.95,c(r,2.85,3)*(1-c(r,3.88,3.98))),D=f(D,.8,h),D=f(D,.95,m),D=f(D,.3,_);let k=r>4.7&&r<5.9?O(r):1;T.contra=y*k,T.frente=D*k,T.apagon=k;let A=b.uFoco.value;A[0].copy(i).multiplyScalar(y*l*k*2.1),A[1].copy(i).lerp(w.set(`#ffffff`),.05).multiplyScalar(y*u*k*1.7),A[2].copy(S).lerp(C,m*.1).multiplyScalar(D*k),b.uAmbiente.value.copy(i).multiplyScalar(.035*k*s(r,1.3,1.8)),b.uBruma.value.copy(i).multiplyScalar(.03*k*Math.max(l,u)*(1-.7*h-.5*m));let j=l*k*(1-.75*h)*(1-.6*m);b.uHaz.value.set(j*(.75+.55*o)*f(1,1.35,_),D*k*.4),b.uBarrido.value=n?0:f(.1,.34,Math.max(_,c(r,5.68,5.8)*(1-c(r,5.9,6))))}var A=`
+import{At as e,Bt as t,Ht as n,T as r,Vt as i,l as a,r as o}from"./events-e51d7528.esm-B0BulhEy.js";import{c as s,d as c,f as l,m as u,s as d,u as f,v as p}from"./viaje-B2jF-Rb_.js";import{i as m,l as h,n as g,s as _}from"./sitios-CE3EA-QQ.js";var v=p(u(),1),y={uFoco:{value:[new r,new r,new r]},uPosFoco:{value:[new i(-4.6,5,-3.6),new i(4.6,5,-3.6),new i(-2.4,4.8,8.2)]},uAmbiente:{value:new r},uBruma:{value:new r},uIris:{value:new r(h.azul.luz)},uNegra:{value:0},uGolpe:{value:0},uReloj:{value:0},uHaz:{value:new t},uBarrido:{value:0},uCorte:{value:-100},uNiebla:{value:1},uSala:{value:1},uTrama:{value:.005}},b=[h.azul,h.verde,h.marron].map(e=>new r(e.luz)),x=54,S=.055;function C(e,t){let n=(e%1+1)%1*3,r=Math.floor(n);return t.copy(b[r]).lerp(b[(r+1)%3],f(n-r,.3,1))}var w=new r(`#fff0dc`),T=new r(`#ffc58a`),E=new r,D={apagon:0},O=[4.86,5.175,5.44,5.7],k=[`escenario`,`bar`,`plaza`,`playa`,`escenario`],A=e=>k[O.filter(t=>e>=t).length],j={puesto:`escenario`,luz:1,quieto:0};function M(e){let t=j,n=A(c.t);c.salto?(t.puesto=n,t.luz=t.quieto=1):n===t.puesto?A(c.destino)===n&&(t.quieto+=e,t.quieto>.1&&(t.luz=Math.min(1,t.luz+e/.5))):(t.quieto=0,t.luz=Math.max(0,t.luz-e/.16),t.luz||(t.puesto=n))}var N=0;function P(e,t,n){let r=c.t;M(e),N=n?Math.min(1,N+e/1.6):0;let i=c.reloj/x+S,a=C(i,y.uIris.value),o=+!t,l=_.graves*o+_.toque*.8;y.uNegra.value=t?0:_.negra,y.uGolpe.value=l,y.uReloj.value=c.reloj;let u=f(r,1.25,1.8),p=f(r,1.4,1.95),m=f(N,0,1);y.uNiebla.value=-Math.log(Math.max(1e-5,f(r,1.42,2.35)*m))/12;let h=f(r,5.9,6)*(1-f(r,6.75,6.95)),g=f(r,3.9,4)*(1-f(r,4.72,4.84)),v=f(r,6.8,7.05),b=1.15+.5*l;b=s(b,.55,g),b=s(b,.6,h),b=s(b,1.75+.7*l,v);let O=.62*f(r,2,2.4);O=s(O,.95,f(r,2.85,3)*(1-f(r,3.88,3.98))),O=s(O,.8,g),O=s(O,.95,h),O=s(O,.3,v);let k=f(j.luz,0,1)*m;D.apagon=y.uSala.value=k;let A=y.uFoco.value;C(i+S,A[0]).multiplyScalar(b*u*k*2.1),C(i-S,A[1]).lerp(E.set(`#ffffff`),.05).multiplyScalar(b*p*k*1.7),A[2].copy(w).lerp(T,h*.1).multiplyScalar(O*k),y.uAmbiente.value.copy(a).multiplyScalar(.035*k*d(r,1.3,1.8)),y.uBruma.value.copy(a).multiplyScalar(.03*k*Math.max(u,p)*(1-.7*g-.5*h));let P=u*k*(1-.75*g)*(1-.6*h);y.uHaz.value.set(P*(.75+.55*l)*s(1,1.35,v),O*k*.4),y.uBarrido.value=t?0:s(.1,.34,Math.max(v,f(r,5.68,5.8)*(1-f(r,5.9,6))))}var F=`
 uniform vec3 uFoco[3]; uniform vec3 uPosFoco[3]; uniform vec3 uAmbiente, uBruma, uIris;
-uniform float uNegra, uGolpe, uReloj, uCorte, uTrama;
+uniform float uNegra, uGolpe, uReloj, uCorte, uTrama, uNiebla, uSala;
+/**
+ * La niebla de la entrada: lo cercano sale de ella antes que lo del fondo. Teñir no basta, porque lo que aún no se ve
+ * taparía el humo que tiene detrás y se notaría su silueta: mientras está muy dentro, además, se deshace en grano.
+ */
+float claro(vec3 p){ return exp(-max(length(cameraPosition - p) - 1., 0.) * uNiebla); }
+#define DE_LA_NIEBLA(c) if ((c) < azar(gl_FragCoord.xy) * .6) discard;
 float azar(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
 float hash3(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float ruido(vec3 x){
@@ -24,11 +30,11 @@ vec3 entorno(vec3 R, vec3 p, float rug){
   e += uFoco[2] * smoothstep(-.3, .9, R.z) * smoothstep(-1., .4, R.y) * .3;
   return e;
 }
-`,j=`
+`,I=`
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   gl_FragColor.rgb += (azar(gl_FragCoord.xy) - .5) * uTrama;
-`,M=`
+`,L=`
 varying vec3 vP, vN;
 #ifdef FIGURA
   varying vec2 vUv;
@@ -83,7 +89,7 @@ void main() {
   #endif
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.);
 }
-`,N=`
+`,R=`
 varying vec3 vP, vN;
 uniform vec3 uGanancia; uniform vec3 uTinte; uniform float uRugosidad, uEmision;
 #ifdef FIGURA
@@ -100,7 +106,7 @@ uniform vec3 uGanancia; uniform vec3 uTinte; uniform float uRugosidad, uEmision;
     uniform vec3 uPivote;
   #endif
 #endif
-${A} 
+${F} 
 /**
  * Aspereza que de verdad se puede pintar. Un foco no es un punto (tiene su disco), y donde la superficie se dobla
  * más deprisa que los píxeles el reflejo se reparte: sin esto los brillos salen de un píxel y centellean al moverse.
@@ -112,6 +118,7 @@ float aspereza(vec3 N, float rug){
 
 void main() {
   if (vP.y < uCorte) discard;
+  float cl = claro(vP); DE_LA_NIEBLA(cl)
   vec3 N = normalize(vN), V = normalize(cameraPosition - vP);
   vec3 alb, luz; float ao = 1., rug, metal = 0., emite = 0., tela = 0.; vec3 N0 = N, surco = vec3(0.);
   #ifdef FIGURA
@@ -178,18 +185,19 @@ void main() {
   float vis = .25 + .75 * smoothstep(0., .3, max(max(luz.x, luz.y), luz.z));
   col = mix(alb * dif + esp + ent * (.035 + .4 * fr) * (1. - rug) * vis, alb * (ent * vis * 1.5 + dif * .10) + esp * (.3 + 4. * alb), metal);
   col = mix(col, alb * vL_FUERZA, emite);
-  col = mix(uBruma * 1.6, col, exp(-max(length(cameraPosition - vP) - 4., 0.) * BRUMA));
+  col = mix(uBruma * 1.6, col, cl * exp(-max(length(cameraPosition - vP) - 4., 0.) * BRUMA));
   gl_FragColor = vec4(clamp(col, 0., 14.), 1.);
-  ${j}
+  ${I}
 }
-`;function P(a={}){let o={BRUMA:(a.bruma??.018).toFixed(4),vL_FUERZA:a.figura?`1.`:`(vL.r * 10. * uEmision)`},s={...b,...a.focos??{},uGanancia:{value:new i(1,1,1)},uTinte:{value:new r(1,1,1)},uRugosidad:{value:a.figura?.55:1},uEmision:{value:1}};return a.figura&&(o.FIGURA=1,s.uMapa={value:a.figura.mapa},s.uRelieve={value:a.figura.relieve},s.uLuz={value:a.figura.luz}),a.meneo&&(o.MENEO=1,s.uMeneo={value:new n(...a.meneo.fuerza,a.meneo.fase)},s.uBase={value:a.meneo.base},s.uGiro={value:a.meneo.giro},s.uCuello={value:a.meneo.cuello},a.meneo.brazo&&(o.BRAZO=1,s.uHombro={value:a.meneo.brazo},s.uBrazo={value:0})),a.golpe&&(o.GOLPE=1,s.uPivote={value:a.golpe},s.uVuelco={value:new t}),a.estudio&&(o.ESTUDIO=1),a.horno&&(o.HORNO=1,s.uHorno={value:a.horno}),a.detalle&&(o.GRANO=1,s.uDetalle={value:a.detalle}),new e({defines:o,uniforms:s,vertexShader:M,fragmentShader:N})}var F={abierta:!1},I=new Map;o(()=>{I.forEach((e,t)=>{t.visible=e(d.t)})});var L=e=>t=>{if(t)return I.set(t,e),()=>{I.delete(t)}},R=m();function z(){let e=y.useRef(null),t=y.useMemo(()=>[0,1,2,3].map(()=>new i),[]);return a(({camera:n,size:r})=>{let i=document.getElementById(`hoja`);if(!i||!e.current)return;let a=d.t>3.86&&d.t<4.5;if(i.style.opacity=a?`1`:`0`,!a)return;let{ancho:o,alto:s,px:c}=_;t[0].set(-o/2,0,-s/2),t[1].set(o/2,0,-s/2),t[2].set(o/2,0,s/2),t[3].set(-o/2,0,s/2);let l=i.parentElement.getBoundingClientRect(),u=!1,f=t.map(t=>(t.applyMatrix4(e.current.matrixWorld).project(n),t.z>1&&(u=!0),[(t.x+1)/2*r.width-l.left,(1-t.y)/2*r.height-l.top]));u?i.style.opacity=`0`:i.style.transform=`matrix3d(${B(c[0],c[1],f).join(`,`)})`},-5),e}function B(e,t,n){let[[r,i],[a,o],[s,c],[l,u]]=n,d=a-s,f=l-s,p=r-a+s-l,m=o-c,h=u-c,g=i-o+c-u,_=d*h-f*m,v=(p*h-f*g)/_,y=(d*g-p*m)/_;return[(a-r+v*a)/e,(o-i+v*o)/e,0,v/e,(l-r+y*l)/t,(u-i+y*u)/t,0,y/t,0,0,1,0,r,i,0,1].map(e=>Number(e.toFixed(9)))}var V=new e({uniforms:{...b},vertexShader:`varying vec2 vU; varying vec3 vP; void main(){ vU = uv; vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,fragmentShader:`
-    varying vec2 vU; varying vec3 vP; ${A}
+`;function z(a={}){let o={BRUMA:(a.bruma??.018).toFixed(4),vL_FUERZA:a.figura?`1.`:`(vL.r * 10. * uEmision)`},s={...y,...a.focos??{},uGanancia:{value:new i(1,1,1)},uTinte:{value:new r(1,1,1)},uRugosidad:{value:a.figura?.55:1},uEmision:{value:1}};return a.figura&&(o.FIGURA=1,s.uMapa={value:a.figura.mapa},s.uRelieve={value:a.figura.relieve},s.uLuz={value:a.figura.luz}),a.meneo&&(o.MENEO=1,s.uMeneo={value:new n(...a.meneo.fuerza,a.meneo.fase)},s.uBase={value:a.meneo.base},s.uGiro={value:a.meneo.giro},s.uCuello={value:a.meneo.cuello},a.meneo.brazo&&(o.BRAZO=1,s.uHombro={value:a.meneo.brazo},s.uBrazo={value:0})),a.golpe&&(o.GOLPE=1,s.uPivote={value:a.golpe},s.uVuelco={value:new t}),a.estudio&&(o.ESTUDIO=1),a.horno&&(o.HORNO=1,s.uHorno={value:a.horno}),a.detalle&&(o.GRANO=1,s.uDetalle={value:a.detalle}),new e({defines:o,uniforms:s,vertexShader:L,fragmentShader:R})}var B={abierta:!1},V=new Map;o(()=>{V.forEach((e,t)=>{t.visible=e(c.t)})});var H=e=>t=>{if(t)return V.set(t,e),()=>{V.delete(t)}},U=l();function W(){let e=v.useRef(null),t=v.useMemo(()=>[0,1,2,3].map(()=>new i),[]);return a(({camera:n,size:r})=>{let i=document.getElementById(`hoja`);if(!i||!e.current)return;let a=c.t>3.86&&c.t<4.5;if(i.style.opacity=a?`1`:`0`,!a)return;let{ancho:o,alto:s,px:l}=g;t[0].set(-o/2,0,-s/2),t[1].set(o/2,0,-s/2),t[2].set(o/2,0,s/2),t[3].set(-o/2,0,s/2);let u=i.parentElement.getBoundingClientRect(),d=!1,f=t.map(t=>(t.applyMatrix4(e.current.matrixWorld).project(n),t.z>1&&(d=!0),[(t.x+1)/2*r.width-u.left,(1-t.y)/2*r.height-u.top]));d?i.style.opacity=`0`:i.style.transform=`matrix3d(${G(l[0],l[1],f).join(`,`)})`},-5),e}function G(e,t,n){let[[r,i],[a,o],[s,c],[l,u]]=n,d=a-s,f=l-s,p=r-a+s-l,m=o-c,h=u-c,g=i-o+c-u,_=d*h-f*m,v=(p*h-f*g)/_,y=(d*g-p*m)/_;return[(a-r+v*a)/e,(o-i+v*o)/e,0,v/e,(l-r+y*l)/t,(u-i+y*u)/t,0,y/t,0,0,1,0,r,i,0,1].map(e=>Number(e.toFixed(9)))}var K=new e({uniforms:{...y},vertexShader:`varying vec2 vU; varying vec3 vP; void main(){ vU = uv; vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,fragmentShader:`
+    varying vec2 vU; varying vec3 vP; ${F}
     float doblez(float x, float s){ float d = x + (ruido(vec3(vU * 14., s)) - .5) * .006; return smoothstep(-.03, 0., d) * (1. - smoothstep(0., .004, d)) * .10 - smoothstep(0., .003, d) * (1. - smoothstep(.003, .02, d)) * .06; }
     void main(){
+      float cl = claro(vP); DE_LA_NIEBLA(cl)
       float n = ruido(vec3(vU * vec2(340., 480.), 1.)), m = ruido(vec3(vU * vec2(5., 7.), 7.));
       vec3 c = vec3(.80, .76, .67) * (.95 + .05 * n) * (.93 + .1 * m);
       c *= 1. - doblez(vU.y - .5, 3.) - doblez(vU.x - .5, 5.) * .7;
       c *= mix(.80, 1.04, smoothstep(0., .75, vU.x * .55 + vU.y * .6));
       c = mix(c, c * (uIris * 1.1 + .25), .30 * smoothstep(.55, 0., vU.x * .5 + vU.y * .55));
-      gl_FragColor = vec4(c * .86, 1.); ${j}
-    }`});function H(){let e=z();return R.jsx(`group`,{ref:L(e=>e>2),children:R.jsx(`group`,{ref:e,position:h.hoja.pos,"rotation-y":h.hoja.giro,children:R.jsxs(`mesh`,{"rotation-x":-Math.PI/2,children:[R.jsx(`planeGeometry`,{args:[_.ancho,_.alto]}),R.jsx(`primitive`,{object:V,attach:`material`})]})})})}export{L as a,P as c,T as d,k as f,F as i,D as l,V as n,A as o,z as r,j as s,H as t,b as u};
+      gl_FragColor = vec4(c * .86 * uSala, 1.); ${I}
+    }`});function q(){let e=W();return U.jsx(`group`,{ref:H(e=>e>2),children:U.jsx(`group`,{ref:e,position:m.hoja.pos,"rotation-y":m.hoja.giro,children:U.jsxs(`mesh`,{"rotation-x":-Math.PI/2,children:[U.jsx(`planeGeometry`,{args:[g.ancho,g.alto]}),U.jsx(`primitive`,{object:K,attach:`material`})]})})})}export{H as a,z as c,D as d,P as f,B as i,j as l,K as n,F as o,W as r,I as s,q as t,y as u};

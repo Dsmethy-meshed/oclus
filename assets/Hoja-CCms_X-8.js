@@ -1,1 +1,0 @@
-export{n as papel}from"./Hoja-DCZ3yu7s.js";
