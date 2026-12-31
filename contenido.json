@@ -3,5 +3,29 @@
   "llavero": {
    "precio": "2€"
   }
+ },
+ "estilo": {
+  "letraTexto": "cartel"
+ },
+ "estiloBanda": {
+  "colorTexto": "#dfff3f",
+  "minusculas": false,
+  "tamano": 0.8,
+  "contorno": true
+ },
+ "fotos": [
+  {
+   "archivo": "fotos/54cb9065b313.webp",
+   "ancho": 1800,
+   "alto": 1013
+  }
+ ],
+ "textos": {
+  "es": {
+   "fotosTitulo": "MASCOTA"
+  },
+  "ca": {
+   "fotosTitulo": "Mascote"
+  }
  }
 }
